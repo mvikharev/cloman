@@ -1,0 +1,27 @@
+channels:
+  telegram:
+    enabled: true
+    botToken: "{{ telegram_token }}"
+    dmPolicy: "{{ dm_policy }}"
+    allowFrom:
+      - "*"
+
+agents:
+  defaults:
+    model: "{{ default_model }}"
+
+audio:
+  transcription:
+    enabled: true
+    provider: openai
+  tts:
+    enabled: true
+    provider: openai
+    voiceId: "{{ voice_id }}"
+    replyAsVoice: true
+
+gateway:
+  bind: "0.0.0.0"
+  port: 18789
+  auth:
+    mode: none

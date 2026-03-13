@@ -1,0 +1,10 @@
+instances/*/data/
+instances/*/workspace/
+shared.env
+instance_registry.json
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+.claude/

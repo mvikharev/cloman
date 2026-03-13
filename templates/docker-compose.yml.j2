@@ -1,0 +1,21 @@
+services:
+  openclaw-{{ instance_name }}:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw-{{ instance_name }}
+    restart: unless-stopped
+    env_file:
+      - ../../shared.env
+    environment:
+      - OPENCLAW_PORT={{ port }}
+      - TELEGRAM_BOT_TOKEN={{ telegram_token }}
+    volumes:
+      - ./workspace:/root/.openclaw/workspace
+      - ./data:/root/.openclaw/data
+    ports:
+      - "127.0.0.1:{{ port }}:18789"
+    networks:
+      - openclaw-{{ instance_name }}-net
+
+networks:
+  openclaw-{{ instance_name }}-net:
+    driver: bridge
